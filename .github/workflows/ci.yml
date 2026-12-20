@@ -1,7 +1,6 @@
 
 name: React CI Pipeline
 
-# When should this pipeline run?
 on:
   push:
     branches:
@@ -11,28 +10,26 @@ on:
     branches:
       - main
 
-# What work should GitHub perform?
 jobs:
   build:
-    name: Build React Application
+    name: Test and Build React Application
     runs-on: ubuntu-latest
 
     steps:
-      # Step 1: Download project code
       - name: Checkout Code
         uses: actions/checkout@v4
 
-      # Step 2: Install Node.js
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
 
-      # Step 3: Install dependencies
       - name: Install Dependencies
         run: npm ci
 
-      # Step 4: Build React project
+      - name: Run Automated Tests
+        run: npm run test:run
+
       - name: Build React Application
         run: npm run build
