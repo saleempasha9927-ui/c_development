@@ -4,7 +4,7 @@ import "./App.css";
 function App() {
   return (
     <div className="container">
-      <h1>My First CI/CD Project</h1>
+      <h1>My second CI/CD Project</h1>
 
       <p>
         Learning Continuous Integration
